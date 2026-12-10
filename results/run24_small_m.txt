@@ -1,0 +1,8 @@
+16x256x256   small-M path: 8847 cycles, 118.5 MAC/c (32x32 path 85.0), 16.0x official, packA16 4013, exact=True
+16x512x64    small-M path: 4005 cycles, 130.9 MAC/c (32x32 path 91.5), 17.6x official, packA16 7981, exact=True
+16x64x64     small-M path: 978 cycles, 67.0 MAC/c (32x32 path 52.4), 10.0x official, packA16 1037, exact=True
+8x256x128    small-M path: 4081 cycles, 64.2 MAC/c (32x32 path 44.9), 8.7x official, packA16 48416, exact=True
+4x64x64      small-M path: 690 cycles, 23.7 MAC/c (32x32 path 16.9), 3.6x official, packA16 10592, exact=True
+1x512x64     small-M path: 3656 cycles, 9.0 MAC/c (32x32 path 6.1), 1.2x official, packA16 75296, exact=True
+13x40x70     small-M path: 1148 cycles, 31.7 MAC/c (32x32 path 28.6), 8.1x official, packA16 8792, exact=True
+16x8x32      small-M path: 391 cycles, 10.5 MAC/c (32x32 path 10.1), 4.1x official, packA16 1939, exact=True

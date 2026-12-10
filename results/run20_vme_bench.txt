@@ -1,0 +1,11 @@
+benchmark                        cyc/iter    cyc/vtmms  MAC/cycle
+16 vtmms, 4 tiles                   64.00         4.00      256.0   (raw 1078, 2102)
+16 vtmms, 1 tile                    64.00         4.00      256.0   (raw 1078, 2102)
+16 vtmms, 2 tiles                   64.00         4.00      256.0   (raw 1078, 2102)
+2x2 step: 2 vl8re8 + 4 vtmms        26.00         6.50      157.5   (raw 480, 896)
+readback tile: vtmv + vse32        112.00         7.00        0.0   (raw 1813, 3605)
+readback tile: vtse32               96.00         6.00        0.0   (raw 1558, 3094)
+pipelined: loads before vtmms       40.00         5.00      204.8   (raw 702, 1342)
+pipelined + interleaved             40.00         5.00      204.8   (raw 694, 1334)
+loads only: 4 x vl8re8              40.00         5.00      204.8   (raw 659, 1299)
+pipelined, m4 loads                 48.00         6.00      170.7   (raw 828, 1596)

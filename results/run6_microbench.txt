@@ -1,0 +1,12 @@
+benchmark                        cyc/iter   work/cyc   uops/cyc     unit
+2x32 pair compute only              13.00       9.85       2.46      MAC   (raw 893, 1725)
+2x32 group, m8 load first           29.00       8.83       2.48      MAC   (raw 1917, 3773)
+2x32 group, m4 loads pipelined      30.00       8.53       2.40      MAC   (raw 1982, 3902)
+2x32 group, m4 loads later          30.00       8.53       2.40      MAC   (raw 1980, 3900)
+1x64 official compute only          13.00       9.85       2.46      MAC   (raw 893, 1725)
+[CORALFLOW] TEST FAILED: microbench3_test.microbench3
+----------------------------------------------------------------------------------------
+Target Backend   : verilator (Discrete-Event RTL Sim)
+Status           : FAILED
+Wall Time        : 2.50s
+Failure Reason   : ZeroDivisionError: float division by zero

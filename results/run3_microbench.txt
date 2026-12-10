@@ -1,0 +1,13 @@
+benchmark                        cyc/iter   work/cyc   uops/cyc     unit
+tile4 k-pair, 2 vsetvli             14.50       8.83       2.21      MAC   (raw 989, 1917)
+tile4 k-pair, no vsetvli            13.50       9.48       2.37      MAC   (raw 926, 1790)
+tile4 k-pair, 4 vsetvli             15.50       8.26       2.06      MAC   (raw 1053, 2045)
+vle8 m1 x16 same addr               48.00       5.33       0.33     byte   (raw 3127, 6199)
+vle8 m1 x16 sequential              48.00       5.33       0.33     byte   (raw 3127, 6199)
+vle8 m8 x2                          20.00      12.80       0.80     byte   (raw 1335, 2615)
+vle32 m4 x4                         24.00      10.67       0.67     byte   (raw 1591, 3127)
+4 vle8 m1 + 8 vwmul m1              12.00      10.67       1.67      MAC   (raw 827, 1595)
+vse32 m4 x4                         28.00       9.14       0.57     byte   (raw 1850, 3642)
+lw x16                              64.00       1.00       0.25     byte   (raw 4157, 8253)
+vlse8 m1 x8 stride 64              144.00       0.89       0.06     byte   (raw 9271, 18487)
+[CORALFLOW] TEST PASSED: microbench2_test.microbench2

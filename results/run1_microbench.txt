@@ -1,0 +1,13 @@
+benchmark                        cyc/iter   work/cyc   uops/cyc     unit
+vwmul.vx e8m2->e16m4 x4              8.00      16.00       2.00      MAC   (raw 569, 1081)
+vwmacc.vx e8m2->e16m4 x4             8.00      16.00       2.00      MAC   (raw 569, 1081)
+vwadd.wv e16m2->e32m4 x4             8.00       8.00       2.00     elem   (raw 569, 1081)
+vwmacc.vx e16m2->e32m4 x4            8.00       8.00       2.00      MAC   (raw 569, 1081)
+vmacc.vx e8m4 x4                     8.00      32.00       2.00      MAC   (raw 569, 1081)
+vle8.v m4 x4                        24.00      10.67       0.67     byte   (raw 1591, 3127)
+official body, no loads             13.00       9.85       2.46      MAC   (raw 893, 1725)
+official body, with loads           16.00       8.00       2.50      MAC   (raw 1087, 2111)
+[CORALFLOW] TEST PASSED: microbench_test.microbench
+----------------------------------------------------------------------------------------
+Target Backend   : verilator (Discrete-Event RTL Sim)
+Status           : PASSED

@@ -1,0 +1,3 @@
+#!/bin/bash
+# Run a command inside the coralnpu-dev container, in the official repo.
+exec docker exec -i coralnpu-dev bash -lc "cd ~/coral-npu/coralnpu && $*"

@@ -1,0 +1,23 @@
+MxKxN          cyc_off   cyc_rvv   cyc_vme |      off      rvv      vme | vme/off vme/rvv |    packA    packB  exact(off,rvv,vme)
+32x32x32          8105      5315       721 |     4.04     6.17     45.4 |   11.2x    7.4x |      750      493  [True, True, True]
+32x32x32     packA scalar 18700 -> VME transpose 750 (24.9x)
+32x256x32        54697     37571      1841 |     4.79     6.98    142.4 |   29.7x   20.4x |     4194     3629  [True, True, True]
+32x256x32    packA scalar 149292 -> VME transpose 4194 (35.6x)
+64x256x64       143241    133543      7038 |     7.32     7.85    149.0 |   20.4x   19.0x |     8346     7230  [True, True, True]
+64x256x64    packA scalar 298556 -> VME transpose 8346 (35.8x)
+64x512x64       282505    264615     12158 |     7.42     7.93    172.5 |   23.2x   21.8x |    16218    14398  [True, True, True]
+64x512x64    packA scalar 597052 -> VME transpose 16218 (36.8x)
+128x256x128     568521    533876     27776 |     7.38     7.86    151.0 |   20.5x   19.2x |    16650    14432  [True, True, True]
+128x256x128  packA scalar 597084 -> VME transpose 16650 (35.9x)
+64x256x256      566409    533902     27726 |     7.41     7.86    151.3 |   20.4x   19.3x |     8346    28836  [True, True, True]
+64x256x256   packA scalar 298556 -> VME transpose 8346 (35.8x)
+16x256x256      141657    133582     12333 |     7.40     7.85     85.0 |   11.5x   10.8x |    22934    28836  [True, True, True]
+16x256x256   packA scalar 120620 -> VME transpose 22934 (5.3x)
+4x64x64           2493      2299       969 |     6.57     7.13     16.9 |    2.6x    2.4x |    13767     1854  [True, True, True]
+4x64x64      packA scalar 24812 -> VME transpose 13767 (1.8x)
+4x5x97            1050       842       681 |     1.85     2.30      2.8 |    1.5x    1.2x |     2211      460  [True, True, True]
+4x5x97       packA scalar 2483 -> VME transpose 2211 (1.1x)
+1x512x64          4432      4236      5407 |     7.39     7.74      6.1 |    0.8x    0.8x |    88263    14398  [True, True, True]
+1x512x64     packA scalar 187436 -> VME transpose 88263 (2.1x)
+33x70x45         35105     20027      2467 |     2.96     5.19     42.1 |   14.2x    8.1x |    18148     2050  [True, True, True]
+33x70x45     packA scalar 67162 -> VME transpose 18148 (3.7x)

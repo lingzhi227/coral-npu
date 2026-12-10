@@ -1,0 +1,13 @@
+benchmark                        cyc/iter   work/cyc   uops/cyc     unit
+16 vadd m1 independent              12.00       1.33       1.33    instr   (raw 830, 1598)
+16 vadd m1 chain                    64.00       0.25       0.25    instr   (raw 4150, 8246)
+16 vmul m1 independent              12.00       1.33       1.33    instr   (raw 830, 1598)
+16 vmacc m1 chain                   64.00       0.25       0.25    instr   (raw 4150, 8246)
+16 vadd/vmul m1 alternating         12.00       1.33       1.33    instr   (raw 830, 1598)
+vmul->vadd adjacent x8              32.00       0.50       0.50    instr   (raw 2106, 4154)
+vmul x8 then vadd x8                12.00       1.33       1.33    instr   (raw 830, 1598)
+vle8 m8 + 16 indep vadd             19.00       0.89       1.26    instr   (raw 1279, 2495)
+vle8 m8 alone                       10.00       0.10       0.80    instr   (raw 695, 1335)
+vle8 m1 -> vadd x8                  24.00       0.67       0.67    instr   (raw 1595, 3131)
+[CORALFLOW] TEST PASSED: microbench5_test.microbench5
+----------------------------------------------------------------------------------------

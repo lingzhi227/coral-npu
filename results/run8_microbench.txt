@@ -1,0 +1,13 @@
+benchmark                        cyc/iter   work/cyc   uops/cyc     unit
+s0 2x32 plain                       13.00       9.85       2.46      MAC   (raw 894, 1726)
+s1 2x32 keep-vl vsetvli             13.00       9.85       2.46      MAC   (raw 893, 1725)
+s2 1x32 pipelined                   16.00       8.00       2.00      MAC   (raw 1085, 2109)
+s3 1x32 pipelined 2 acc             16.00       8.00       2.00      MAC   (raw 1085, 2109)
+s4 3x16 pipelined                   21.00       9.14       2.29      MAC   (raw 1405, 2749)
+s5 2x32 interleaved                 17.00       7.53       1.88      MAC   (raw 1148, 2236)
+s6 independent MAC+ALU mix          11.50      11.13       2.78      MAC   (raw 797, 1533)
+s7 s6 with keep-vl                  11.50      11.13       2.78      MAC   (raw 796, 1532)
+s8 MAC only, 2 chains               16.00      16.00       2.00      MAC   (raw 1081, 2105)
+[CORALFLOW] TEST PASSED: microbench4_test.microbench4
+----------------------------------------------------------------------------------------
+Target Backend   : verilator (Discrete-Event RTL Sim)
