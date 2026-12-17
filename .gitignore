@@ -2,3 +2,8 @@
 __pycache__/
 bazel-*
 *.dis
+formal/multi_fifo/multi_fifo/
+formal/multi_fifo/multi_fifo_*/
+formal/arb_round_robin/arb/
+formal/arb_round_robin/arb_*/
+formal/*/logs/

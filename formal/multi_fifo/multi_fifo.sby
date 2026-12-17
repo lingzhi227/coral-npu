@@ -1,0 +1,71 @@
+# multi_fifo proofs (see formal/README.md). One parameter set per use of the module in the default build of the
+# vector backend (DISPATCH3, no ZVE32F, no VME). <set>_prove: k-induction; <set>_cover: reachability.
+#   rs8      M=3 N=2 DEPTH=8   CHAOS_PUSH                     ALU and MUL reservation stations, LSU map info
+#   rs4n1    M=3 N=1 DEPTH=4   CHAOS_PUSH                     PMTRDT and DIV reservation stations
+#   rs4n2    M=3 N=2 DEPTH=4   CHAOS_PUSH                     LSU reservation station
+#   cmdq     M=4 N=2 DEPTH=8   CHAOS_PUSH                     command queue
+#   lcmdq    M=2 N=2 DEPTH=8   CHAOS_PUSH                     legal command queue
+#   uopq     M=6 N=3 DEPTH=16                                 uop queue
+#   lsures   M=2 N=2 DEPTH=4                                  LSU result queue
+#   m1d2     M=1 N=1 DEPTH=2                                  per-unit result buffers
+#   robinfo  M=3 N=4 DEPTH=16  CHAOS_PUSH FULL_PUSH           ROB uop information
+#   robvld   M=3 N=4 DEPTH=16  CHAOS_PUSH FULL_PUSH POP_CLEAR ROB entry valid bits
+# Expected to FAIL: uopq_nogap (the uop queue without A5, contiguous pushes) and rs8_noready (rs8 without A4,
+# push only when ready): they show what each assumption protects.
+[tasks]
+rs8_prove rs8 prv
+rs4n1_prove rs4n1 prv
+rs4n2_prove rs4n2 prv
+cmdq_prove cmdq prv
+lcmdq_prove lcmdq prv
+uopq_prove uopq prv
+lsures_prove lsures prv
+m1d2_prove m1d2 prv
+robinfo_prove robinfo prv
+robvld_prove robvld prv
+rs8_cover rs8 cvr
+rs4n1_cover rs4n1 cvr
+rs4n2_cover rs4n2 cvr
+cmdq_cover cmdq cvr
+lcmdq_cover lcmdq cvr
+uopq_cover uopq cvr
+lsures_cover lsures cvr
+m1d2_cover m1d2 cvr
+robinfo_cover robinfo cvr
+robvld_cover robvld cvr
+uopq_nogap uopqg gap
+rs8_noready rs8n gap
+
+[options]
+vcd_sim on
+prv: mode prove
+prv: depth 1
+cvr: mode cover
+cvr: depth 20
+gap: mode bmc
+gap: depth 12
+
+[engines]
+smtbmc --nomem bitwuzla
+
+[script]
+plugin -i slang
+rs8: read_slang -G M=3 -G N=2 -G DEPTH=8 -G CHAOS_PUSH=1 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+rs4n1: read_slang -G M=3 -G N=1 -G DEPTH=4 -G CHAOS_PUSH=1 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+rs4n2: read_slang -G M=3 -G N=2 -G DEPTH=4 -G CHAOS_PUSH=1 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+cmdq: read_slang -G M=4 -G N=2 -G DEPTH=8 -G CHAOS_PUSH=1 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+lcmdq: read_slang -G M=2 -G N=2 -G DEPTH=8 -G CHAOS_PUSH=1 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+uopq: read_slang -G M=6 -G N=3 -G DEPTH=16 -G CHAOS_PUSH=0 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+lsures: read_slang -G M=2 -G N=2 -G DEPTH=4 -G CHAOS_PUSH=0 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+m1d2: read_slang -G M=1 -G N=1 -G DEPTH=2 -G CHAOS_PUSH=0 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+robinfo: read_slang -G M=3 -G N=4 -G DEPTH=16 -G CHAOS_PUSH=1 -G FULL_PUSH=1 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+robvld: read_slang -G M=3 -G N=4 -G DEPTH=16 -G CHAOS_PUSH=1 -G FULL_PUSH=1 -G POP_CLEAR=1 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+rs8n: read_slang -D NOREADY_OK -G M=3 -G N=2 -G DEPTH=8 -G CHAOS_PUSH=1 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+uopqg: read_slang -D NOGAP_OK -G M=6 -G N=3 -G DEPTH=16 -G CHAOS_PUSH=0 -G FULL_PUSH=0 -G POP_CLEAR=0 --top multi_fifo_fv multi_fifo.sv cdffr.sv multi_fifo_fv.sv
+prep -top multi_fifo_fv
+setundef -anyseq
+
+[files]
+../../coralnpu/hdl/verilog/rvv/common/multi_fifo.sv
+../../coralnpu/hdl/verilog/rvv/common/cdffr.sv
+multi_fifo_fv.sv

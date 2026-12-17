@@ -1,0 +1,32 @@
+# arb_round_robin proofs (see formal/README.md). REQ_NUM = 2 (divide and permute/reduce units in the default build),
+# 3 (permute/reduce with ZVE32F), 4 (floating-point unit with ZVE32F).
+[tasks]
+r2_prove r2 prv
+r3_prove r3 prv
+r4_prove r4 prv
+r2_cover r2 cvr
+r3_cover r3 cvr
+r4_cover r4 cvr
+
+[options]
+vcd_sim on
+prv: mode prove
+prv: depth 1
+cvr: mode cover
+cvr: depth 10
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+plugin -i slang
+r2: read_slang -G REQ_NUM=2 --top arb_fv edff.sv arb_round_robin.sv arb_fv.sv
+r3: read_slang -G REQ_NUM=3 --top arb_fv edff.sv arb_round_robin.sv arb_fv.sv
+r4: read_slang -G REQ_NUM=4 --top arb_fv edff.sv arb_round_robin.sv arb_fv.sv
+prep -top arb_fv
+setundef -anyseq
+
+[files]
+../../coralnpu/hdl/verilog/rvv/common/edff.sv
+../../coralnpu/hdl/verilog/rvv/common/arb_round_robin.sv
+arb_fv.sv

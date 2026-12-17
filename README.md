@@ -29,6 +29,10 @@ Full report: [docs/report.md](docs/report.md). Every run, with its prediction wr
 - **`kernels/microbench*.cc`, `kernels/vme_bench.cc`:** the microbenchmarks behind the timing model in the report.
 - **`kernels/*_test.py`:** cocotb tests that run official and ours on the same inputs, check every output and print cycles.
 - **`results/`:** the raw tables of the runs quoted in the report.
+- **`formal/`: formal verification of two blocks of the vector backend's RTL**, with open-source tools (Yosys,
+  SymbiYosys, Bitwuzla): the multi-push, multi-pop FIFO behind the ROB, the queues and the reservation stations, in
+  all ten configurations of the default build, and the round-robin arbiter. Proven by k-induction, with covers;
+  the RTL is checked unchanged. See [formal/README.md](formal/README.md).
 
 Some files come from the Coral NPU repository and keep their Apache-2.0 headers:
 - `kernels/official/rvv_int8_matmul.cc` (unchanged);
